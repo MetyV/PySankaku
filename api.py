@@ -246,6 +246,34 @@ class Sankaku(Endpoints):
         logging.info('Verification code resent successfully')
         return data
 
+    async def applyVerif(
+        self,
+        headers: dict,
+        verification_code: str | None = None,
+        timeout: ClientTimeout | None = None,
+        retries: int = 2,
+        proxy: str | None = None,
+        ssl: bool = True,
+    ) -> dict | None:
+        """need Authorization in headers!"""
+        data = await self.helper.getJson(
+            self.API_VERIFY_EMAIL,
+            headers,
+            "POST",
+            timeout=timeout,
+            retries=retries,
+            proxy=proxy,
+            json={"verification_code": verification_code},
+            ssl=ssl,
+        )
+
+        if data is None:
+            logging.error("Failed to verify email.")
+            return
+
+        logging.info("Email verification success")
+        return data
+
     async def getAccountInfo(self, headers: dict, id: str = 'me', timeout: ClientTimeout | None = None, retries: int = 2, proxy: str | None = None, ssl: bool = True) -> AccountData | None:
         data = await self.helper.getJson(f'{self.USERS_API_URL}/{id}', headers, timeout=timeout, retries=retries, proxy=proxy, ssl=ssl)
 

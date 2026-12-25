@@ -3,9 +3,11 @@ __pycache__/
 .vscode/
 *.pyc
 *.json
+.gmail.env
 test_all.py
 
 BOOOOOTS.py
 proxies.txt
 mcp/
 hars/
+verify_accounts.py
