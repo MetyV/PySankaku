@@ -22,6 +22,7 @@ I'm actively working on the API. Everything else (downloader, use.py, etc.) is s
 - [x] Adding/removing items from collections
 - [x] Posts/Books/Collections data
 - [x] Softcap reputation calculator
+- [x] Verify email
 - [ ] Get comments
 - [ ] Add comments
 - [ ] Edit comments
